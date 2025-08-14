@@ -1,0 +1,19 @@
+name: Run Java Project
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: temurin
+      - name: Compile
+        run: javac StudentManagementSystem.java
+      - name: Run
+        run: |
+          printf "1\n101\nJohn Doe\n20\nA\n2\n5\n" | java StudentManagementSystem
